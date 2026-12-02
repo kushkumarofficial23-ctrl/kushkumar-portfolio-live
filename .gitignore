@@ -16,6 +16,8 @@ dist-ssr
 .nitro
 .vercel
 *.local
+ad-inbox/*
+!ad-inbox/README.md
 
 # Wrangler / Cloudflare
 .wrangler/
