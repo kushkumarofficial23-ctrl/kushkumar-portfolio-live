@@ -31,6 +31,10 @@ import vKurtaModel from "@/assets/kurta_model.mp4";
 import vWhey from "@/assets/whey_gold_gym.mp4";
 import vF1 from "@/assets/f1_hyperspeed_track.mp4";
 import iAttar from "@/assets/attar_bottles_abrar.png";
+import vBlockPrintCottonBedding from "@/assets/block_print_cotton_bedding.mp4";
+import vKutchAjrakhHandbag from "@/assets/kutch_ajrakh_handbag.mp4";
+import vKansaThaliSet from "@/assets/kansa_thali_set.mp4";
+import vIndigoBlockPrintSaree from "@/assets/indigo_block_print_saree.mp4";
 
 export const FILTERS = [
   "All",
@@ -41,6 +45,7 @@ export const FILTERS = [
   "Attar & Fragrance",
   "Local Business & Storefront",
   "Tech & Gadgets",
+  "Home & Living",
   "Introduction",
 ] as const;
 
@@ -57,6 +62,35 @@ export type PortfolioItem = {
 };
 
 export const WORK: PortfolioItem[] = [
+  {
+    src: vBlockPrintCottonBedding,
+    title: "Hand-Block Printed Cotton Bedding — Morning Drape Film",
+    tag: "Drape & Texture Hook",
+    metric: "Home & Living · 9:16 Brand Film",
+    category: "Home & Living",
+  },
+  {
+    src: vKutchAjrakhHandbag,
+    title: "Handcrafted Ajrakh Leather Handbag — Heritage Craft Film",
+    tag: "Block-Print & Craft Hook",
+    metric: "Artisanal Fashion D2C · 9:16 Brand Film",
+    category: "Fashion & Apparel",
+  },
+  {
+    src: vKansaThaliSet,
+    title: "Pure Kansa Engraved Thali Set — Chime Hook & Craft Ad",
+    tag: "ASMR Chime + Spoken Hook",
+    metric: "Artisanal Tableware · 9:16 Reels Ad",
+    category: "Home & Living",
+    story: true,
+  },
+  {
+    src: vIndigoBlockPrintSaree,
+    title: "Indigo Block-Print Cotton Saree — Courtyard Drape Film",
+    tag: "Pallu Flow & Drape",
+    metric: "Ethnic Wear D2C · 9:16 Lookbook Film",
+    category: "Fashion & Apparel",
+  },
   {
     src: vAcne,
     title: "Clinical Acne Routine — Customer Story Ad",
