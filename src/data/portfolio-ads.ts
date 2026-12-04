@@ -35,6 +35,7 @@ import vBlockPrintCottonBedding from "@/assets/block_print_cotton_bedding.mp4";
 import vKutchAjrakhHandbag from "@/assets/kutch_ajrakh_handbag.mp4";
 import vKansaThaliSet from "@/assets/kansa_thali_set.mp4";
 import vIndigoBlockPrintSaree from "@/assets/indigo_block_print_saree.mp4";
+import vEmeraldStatementNecklace from "@/assets/emerald_statement_necklace.mp4";
 
 export const FILTERS = [
   "All",
@@ -62,6 +63,13 @@ export type PortfolioItem = {
 };
 
 export const WORK: PortfolioItem[] = [
+  {
+    src: vEmeraldStatementNecklace,
+    title: "Anti-Tarnish Emerald Statement Necklace — Everyday Luxury Ad",
+    tag: "Problem-Solution Hook",
+    metric: "Jewellery D2C · 9:16 Reels Ad",
+    category: "Jewellery & Luxury",
+  },
   {
     src: vBlockPrintCottonBedding,
     title: "Hand-Block Printed Cotton Bedding — Morning Drape Film",
