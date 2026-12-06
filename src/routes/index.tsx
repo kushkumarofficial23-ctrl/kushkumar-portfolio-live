@@ -37,6 +37,12 @@ export const Route = createFileRoute("/")({
         content:
           "Turn 2–3 existing product photos into three considered 9:16 commercial films in 48 hours. A Jaipur creative studio for founder-led D2C brands.",
       },
+      { name: "robots", content: "index, follow" },
+      {
+        property: "og:site_name",
+        content: "Kush Kumar — Performance Creative Studio",
+      },
+      { property: "og:url", content: "https://kushkumar.online/" },
       {
         property: "og:title",
         content: "Kush Kumar — Performance Creative Studio",
@@ -49,6 +55,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://kushkumar.online/" }],
   }),
 });
 
@@ -109,7 +116,7 @@ const DIAGNOSIS = [
 const COMPARISON = {
   columns: ["What matters", "Physical studio", "Traditional agency", "Kush Kumar Studio"],
   rows: [
-    ["Upfront cost & commitment", "₹40,000–₹80,000 per shoot day", "₹30,000+/mo; often a multi-month commitment", "₹3,499 one-time validation batch; no retainer lock-in"],
+    ["Upfront cost & commitment", "₹40,000–₹80,000 per shoot day", "₹30,000+/mo; often a multi-month commitment", "₹2,999 one-time validation batch; no retainer lock-in"],
     ["What you receive", "Static catalog photos or one slow reel", "Campaign templates and agency-managed delivery", "3 custom 9:16 video ads with 3 distinct opening hooks"],
     ["Turnaround", "Often 2–3 weeks with booking and shipping", "Typically 10–14 days per campaign cycle", "48 hours from existing product photos"],
     ["Product detail", "Strong in stills, within one physical setup", "Depends on the supplied template and crop", "Your fabric, stone setting, and label details stay central"],
@@ -122,7 +129,7 @@ const TIERS = [
     name: "48-Hour 3-Ad Validation Batch",
     badge: "TEST FIRST, SCALE SECOND",
     popular: true,
-    price: { INR: "₹3,499", USD: "$36.85" },
+    price: { INR: "₹2,999", USD: "$36.85" },
     note: "One-time batch · No retainer lock-in",
     features: [
       "3 custom 9:16 vertical commercial video ads (20–30 seconds)",
@@ -138,7 +145,7 @@ const TIERS = [
     name: "Starter Creative Testing Sprint",
     badge: null,
     popular: false,
-    price: { INR: "₹18,000", USD: "$189.58" },
+    price: { INR: "₹14,999", USD: "$189.58" },
     note: "2 hero concepts + 4 modular hooks · 6 ad assets",
     features: [
       "2 complete hero video concepts with 4 modular hook variations",
@@ -152,7 +159,7 @@ const TIERS = [
     name: "Monthly Performance Creative Retainer",
     badge: null,
     popular: false,
-    price: { INR: "₹35,000/mo", USD: "$368.63/mo" },
+    price: { INR: "₹29,999/mo", USD: "$368.63/mo" },
     note: "Ongoing creative production · Monthly",
     features: [
       "15 custom 9:16 commercial video ads each month",
@@ -167,7 +174,7 @@ const TIERS = [
 const FAQS = [
   ["Do I need to courier product samples?", "No. Clear website or phone photos of your product are enough to get started."],
   ["Will my packaging, logo, fabric border, or stone setting change?", "Your references guide the work. We keep the exact product details in focus and review them before delivery."],
-  ["How does the ₹3,499 48-hour batch work?", "Share photos of one hero product. We shape three opening angles, produce three vertical video ads, and deliver the first pass within 48 hours."],
+  ["How does the ₹2,999 48-hour batch work?", "Share photos of one hero product. We shape three opening angles, produce three vertical video ads, and deliver the first pass within 48 hours."],
   ["Can you make ads in Hindi, Marathi, Hinglish, or English?", "Yes. Script and voice direction can be shaped for English, Hindi, Hinglish, or Marathi audiences."],
   ["Are revisions included?", "The validation batch includes a focused revision pass for pacing, captions, voice direction, or the opening framing."],
 ] as const;
@@ -237,7 +244,7 @@ function Index() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild className="h-auto rounded-sm bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-              <a href="#pricing">Start the 48-hour batch ({currency === "INR" ? "₹3,499" : "$36.85"}) <ArrowUpRight aria-hidden="true" /></a>
+              <a href="#pricing">Start the 48-hour batch ({currency === "INR" ? "₹2,999" : "$36.85"}) <ArrowUpRight aria-hidden="true" /></a>
             </Button>
             <Button asChild variant="outline" className="h-auto rounded-sm border-border bg-transparent px-5 py-3.5 text-sm">
               <a href="#work">View the commercial archive <ArrowDown aria-hidden="true" /></a>
@@ -420,7 +427,7 @@ function Index() {
             <label className="block"><span className="mono-tag text-muted-foreground">Your name</span><input required name="name" placeholder="Name" className="mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary" /></label>
             <label className="block"><span className="mono-tag text-muted-foreground">Brand or product link</span><input required name="link" placeholder="Website / product URL" className="mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary" /></label>
             <label className="block"><span className="mono-tag text-muted-foreground">What are you looking to make?</span><textarea required name="goal" rows={4} placeholder="Product, audience, and campaign goal" className="mt-2 w-full resize-y rounded-sm border border-border bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary" /></label>
-            <label className="block"><span className="mono-tag text-muted-foreground">Package</span><select required name="budget" defaultValue="" className="mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-primary"><option value="" disabled>Select a package</option><option value="validation">{currency === "INR" ? "₹3,499" : "$36.85"} — 48-hour 3-ad validation batch</option><option value="sprint">{currency === "INR" ? "₹18,000" : "$189.58"} — Starter 6-ad testing sprint</option><option value="retainer">{currency === "INR" ? "₹35,000/mo" : "$368.63/mo"} — 15-ad monthly retainer</option><option value="custom">Custom multi-SKU festive campaign</option></select></label>
+            <label className="block"><span className="mono-tag text-muted-foreground">Package</span><select required name="budget" defaultValue="" className="mt-2 w-full rounded-sm border border-border bg-background px-4 py-3 text-sm text-foreground outline-none focus:border-primary"><option value="" disabled>Select a package</option><option value="validation">{currency === "INR" ? "₹2,999" : "$36.85"} — 48-hour 3-ad validation batch</option><option value="sprint">{currency === "INR" ? "₹14,999" : "$189.58"} — Starter 6-ad testing sprint</option><option value="retainer">{currency === "INR" ? "₹29,999/mo" : "$368.63/mo"} — 15-ad monthly retainer</option><option value="custom">Custom multi-SKU festive campaign</option></select></label>
             <Button type="submit" className="h-auto w-full rounded-sm bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Send project brief <ArrowUpRight aria-hidden="true" /></Button>
           </form>
         </div>

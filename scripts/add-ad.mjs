@@ -5,7 +5,14 @@
  * registers it in src/data/portfolio-ads.ts, and optionally verifies & pushes to GitHub.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +31,7 @@ function parseArgs(argv) {
     build: false,
     push: false,
     story: false,
+    isNew: false,
     addCategory: false,
     list: false,
     dryRun: false,
@@ -32,7 +40,8 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--list") opts.list = true;
     else if (arg === "--story") opts.story = true;
-    else if (arg === "--add-category") opts.addCategory = true;
+    else if (arg === "--new") opts.isNew = true;
+    else if (arg === "--add-category" || arg === "--new-category") opts.addCategory = true;
     else if (arg === "--build") opts.build = true;
     else if (arg === "--push") {
       opts.push = true;
@@ -72,9 +81,30 @@ function readFilters(source) {
   return [...match[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 }
 
-function hasFfmpeg() {
+function resolveFfmpeg() {
   const res = spawnSync("ffmpeg", ["-version"], { stdio: "ignore" });
-  return res.status === 0;
+  if (res.status === 0) return "ffmpeg";
+  if (process.platform === "win32" && process.env.LOCALAPPDATA) {
+    const candidates = [
+      path.join(process.env.LOCALAPPDATA, "Microsoft", "WinGet", "Links", "ffmpeg.exe"),
+      path.join(
+        process.env.LOCALAPPDATA,
+        "Programs",
+        "ffmpeg",
+        "ffmpeg-9.1-essentials_build",
+        "bin",
+        "ffmpeg.exe",
+      ),
+    ];
+    for (const candidate of candidates) {
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return null;
+}
+
+function hasFfmpeg() {
+  return Boolean(resolveFfmpeg());
 }
 
 function runNpm(args) {
@@ -113,7 +143,8 @@ function prepareAsset({ sourcePath, slug, ext, compress, dryRun }) {
 
   const shouldCompress =
     isVideo &&
-    (compress === "always" || (compress === "auto" && (sizeMb > AUTO_COMPRESS_THRESHOLD_MB || ext !== ".mp4")));
+    (compress === "always" ||
+      (compress === "auto" && (sizeMb > AUTO_COMPRESS_THRESHOLD_MB || ext !== ".mp4")));
 
   if (dryRun) {
     console.log(
@@ -123,10 +154,13 @@ function prepareAsset({ sourcePath, slug, ext, compress, dryRun }) {
   }
 
   mkdirSync(ASSETS_DIR, { recursive: true });
-  if (shouldCompress && hasFfmpeg()) {
-    console.log(`Optimizing ${path.basename(sourcePath)} (${sizeMb.toFixed(2)} MB) with ffmpeg (-movflags +faststart)...`);
+  const ffmpegBin = resolveFfmpeg();
+  if (shouldCompress && ffmpegBin) {
+    console.log(
+      `Optimizing ${path.basename(sourcePath)} (${sizeMb.toFixed(2)} MB) with ffmpeg (-movflags +faststart)...`,
+    );
     execFileSync(
-      "ffmpeg",
+      ffmpegBin,
       [
         "-y",
         "-i",
@@ -166,7 +200,19 @@ function prepareAsset({ sourcePath, slug, ext, compress, dryRun }) {
 
 function insertAdEntry(
   source,
-  { importName, filename, title, tag, metric, category, isImage, story, position, addCategory },
+  {
+    importName,
+    filename,
+    title,
+    tag,
+    metric,
+    category,
+    isImage,
+    story,
+    isNew,
+    position,
+    addCategory,
+  },
 ) {
   const filters = readFilters(source);
   if (category === "All") throw new Error('Category cannot be "All". Pick a specific category.');
@@ -176,7 +222,10 @@ function insertAdEntry(
         `Unknown category "${category}". Available: ${filters.filter((f) => f !== "All").join(", ")}. Pass --add-category to create it.`,
       );
     }
-    source = source.replace(/(export const FILTERS = \[\r?\n[\s\S]*?)(\r?\n\] as const;)/, `$1\n  ${JSON.stringify(category)},$2`);
+    source = source.replace(
+      /(export const FILTERS = \[\r?\n[\s\S]*?)(\r?\n\] as const;)/,
+      `$1\n  ${JSON.stringify(category)},$2`,
+    );
   }
 
   const importLine = `import ${importName} from "@/assets/${filename}";`;
@@ -191,12 +240,16 @@ function insertAdEntry(
     ...(isImage ? [`    media: "image",`] : []),
     `    category: ${JSON.stringify(category)},`,
     ...(story ? [`    story: true,`] : []),
+    ...(isNew ? [`    isNew: true,`] : []),
     `  },`,
   ];
   const block = lines.join("\n");
 
   if (position === "bottom") {
-    source = source.replace(/(export const WORK: PortfolioItem\[\] = \[\r?\n[\s\S]*?)(\r?\n\];)/, `$1\n${block}$2`);
+    source = source.replace(
+      /(export const WORK: PortfolioItem\[\] = \[\r?\n[\s\S]*?)(\r?\n\];)/,
+      `$1\n${block}$2`,
+    );
   } else {
     source = source.replace(/(export const WORK: PortfolioItem\[\] = \[\r?\n)/, `$1${block}\n`);
   }
@@ -207,7 +260,12 @@ function main() {
   const opts = parseArgs(process.argv.slice(2));
   const source = readFileSync(DATA_FILE, "utf8");
   if (opts.list) {
-    console.log("Categories:", readFilters(source).filter((f) => f !== "All").join(" | "));
+    console.log(
+      "Categories:",
+      readFilters(source)
+        .filter((f) => f !== "All")
+        .join(" | "),
+    );
     const count = (source.match(/\r?\n  \{\r?\n    src:/g) ?? []).length;
     console.log(`Total WORK entries: ${count}`);
     return;
@@ -215,7 +273,7 @@ function main() {
 
   if (!opts.file || !opts.title || !opts.category) {
     console.error(
-      'Usage: npm run add-ad -- --file <path> --title "<Title>" --category "<Category>" [--tag "<Hook>"] [--metric "<Label>"] [--story] [--add-category] [--position top|bottom] [--build] [--push] [--dry-run]',
+      'Usage: npm run add-ad -- --file <path> --title "<Title>" --category "<Category>" [--tag "<Hook>"] [--metric "<Label>"] [--story] [--new] [--add-category] [--position top|bottom] [--build] [--push] [--dry-run]',
     );
     process.exit(1);
   }
@@ -232,7 +290,11 @@ function main() {
     compress: opts.compress,
     dryRun: opts.dryRun,
   });
-  const importName = toImportIdentifier(path.basename(filename, path.extname(filename)), isImage, source);
+  const importName = toImportIdentifier(
+    path.basename(filename, path.extname(filename)),
+    isImage,
+    source,
+  );
 
   const updated = insertAdEntry(source, {
     importName,
@@ -243,12 +305,15 @@ function main() {
     category: opts.category,
     isImage,
     story: opts.story,
+    isNew: opts.isNew,
     position: opts.position,
     addCategory: opts.addCategory,
   });
 
   if (opts.dryRun) {
-    console.log(`[dry-run] Would register ${importName} ("${opts.title}", ${opts.category}) in src/data/portfolio-ads.ts`);
+    console.log(
+      `[dry-run] Would register ${importName} ("${opts.title}", ${opts.category}${opts.isNew ? ", isNew" : ""}) in src/data/portfolio-ads.ts`,
+    );
     return;
   }
 

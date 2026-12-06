@@ -23,7 +23,7 @@ Always follow this workflow when updating Kush Kumar's portfolio website in any 
 
 | Purpose | File |
 | :--- | :--- |
-| Ad catalog, categories (`FILTERS`), `WORK`, `CREATOR_STORIES` | `src/data/portfolio-ads.ts` |
+| Ad catalog, categories (`FILTERS`), `WORK` (`isNew?: boolean`), `CREATOR_STORIES` | `src/data/portfolio-ads.ts` |
 | Homepage layout, hero, capabilities, workflow, comparison, pricing (`TIERS`), FAQ, contact | `src/routes/index.tsx` |
 | Root document `<head>`, title, meta description, blank favicon (`data:,`), error boundaries | `src/routes/__root.tsx` |
 | Video/still card component (`9:16`, `muted loop playsInline controls`) | `src/components/portfolio/VideoCard.tsx` |
@@ -43,8 +43,10 @@ Always follow this workflow when updating Kush Kumar's portfolio website in any 
    node scripts/add-ad.mjs --file "<path-to-video-or-image>" --title "<Ad Title>" --category "<Category>" --tag "<Hook Tag>" --metric "<Metric / Format>"
    ```
    - Add `--story` to also feature the ad in **Creator Stories**.
-   - Add `--new-category` if Kush requests a brand-new category filter pill.
+   - Add `--new` to set `isNew: true` on the entry (when adding at top) and display the **NEW** badge on the card.
+   - Add `--add-category` if Kush requests a brand-new category filter pill. Always reuse an existing category in `FILTERS` when one fits (current categories include `Skincare & Beauty`, `Fashion & Apparel`, `Food & Beverage`, `Jewellery & Luxury`, `Attar & Fragrance`, `Local Business & Storefront`, `Tech & Gadgets`, `Home & Living`, `Incense & Agarbatti`, and `Introduction`).
    - Add `--position top` (default) or `--position bottom` to control placement in the grid.
+   - Keep filenames (`snake_case`), titles, tags, metrics, and categories **100% free of client brand/company names**.
 3. **Handling large (20 MB+) videos**:
    - GitHub and Vercel Hobby support single static files up to 100 MB (Vite bundles `src/assets/*.mp4` as CDN static assets, not inside the serverless function).
    - If `ffmpeg` is installed on the machine, `scripts/add-ad.mjs` automatically optimizes videos > 8 MB to 1080p H.264 + AAC with `-movflags +faststart` (~3–6 MB for fast mobile playback and lower Vercel 100 GB/mo bandwidth usage), unless `--no-compress` is explicitly requested.

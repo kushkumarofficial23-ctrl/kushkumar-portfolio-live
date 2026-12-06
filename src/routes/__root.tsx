@@ -13,6 +13,112 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
 
+const PROFESSIONAL_SERVICE_LD = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://kushkumar.online/#studio",
+  name: "Kush Kumar — Performance Creative Studio",
+  url: "https://kushkumar.online/",
+  description:
+    "Turn 2–3 existing product photos into 3 high-converting 9:16 commercial video ads in 48 hours. A Jaipur performance creative studio for founder-led D2C brands.",
+  founder: {
+    "@type": "Person",
+    name: "Kush Kumar",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Jaipur",
+    addressRegion: "Rajasthan",
+    addressCountry: "IN",
+  },
+  areaServed: "Worldwide",
+  telephone: "+91-70737-77605",
+  email: "kushkumarofficial06@gmail.com",
+  priceRange: "₹2,999–₹29,999",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Performance Creative Packages",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: "48-Hour 3-Ad Validation Batch",
+        price: "2999",
+        priceCurrency: "INR",
+        description:
+          "3 custom 9:16 vertical commercial video ads with 3 distinct opening hooks, delivered within 48 hours from 2–3 existing product photos.",
+      },
+      {
+        "@type": "Offer",
+        name: "Starter Creative Testing Sprint",
+        price: "14999",
+        priceCurrency: "INR",
+        description:
+          "2 complete hero video concepts with 4 modular hook variations and a 4-plate product still set, delivered within 48–72 hours.",
+      },
+      {
+        "@type": "Offer",
+        name: "Monthly Performance Creative Retainer",
+        price: "29999",
+        priceCurrency: "INR",
+        description:
+          "15 custom 9:16 commercial video ads each month with weekly opening-hook refreshes and priority 48-hour turnaround.",
+      },
+    ],
+  },
+};
+
+const FAQ_PAGE_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://kushkumar.online/#faq",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Do I need to courier product samples?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Clear website or phone photos of your product are enough to get started.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Will my packaging, logo, fabric border, or stone setting change?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Your references guide the work. We keep the exact product details in focus and review them before delivery.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does the ₹2,999 48-hour batch work?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Share photos of one hero product. We shape three opening angles, produce three vertical video ads, and deliver the first pass within 48 hours.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can you make ads in Hindi, Marathi, Hinglish, or English?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Script and voice direction can be shaped for English, Hindi, Hinglish, or Marathi audiences.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Are revisions included?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The validation batch includes a focused revision pass for pacing, captions, voice direction, or the opening framing.",
+      },
+    },
+  ],
+};
+
+function serializeJsonLd(data: Record<string, unknown>) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -81,9 +187,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Turn your existing studio photos into 3 high-converting 9:16 video ads in 48 hours. 100% real product lock, zero inventory shipping, from ₹3,499.",
+          "Turn your existing studio photos into 3 high-converting 9:16 video ads in 48 hours. 100% real product lock, zero inventory shipping, from ₹2,999.",
       },
+      { name: "robots", content: "index, follow" },
       { name: "author", content: "Kush Kumar" },
+      {
+        property: "og:site_name",
+        content: "Kush Kumar — Performance Creative Studio",
+      },
+      { property: "og:url", content: "https://kushkumar.online/" },
       {
         property: "og:title",
         content: "Kush Kumar — Performance Creative Studio",
@@ -98,6 +210,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "icon", href: "data:," },
+      { rel: "canonical", href: "https://kushkumar.online/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -108,6 +221,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+    ],
+    scripts: [
+      { type: "application/ld+json", children: serializeJsonLd(PROFESSIONAL_SERVICE_LD) },
+      { type: "application/ld+json", children: serializeJsonLd(FAQ_PAGE_LD) },
     ],
   }),
 

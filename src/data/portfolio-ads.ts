@@ -36,6 +36,10 @@ import vKutchAjrakhHandbag from "@/assets/kutch_ajrakh_handbag.mp4";
 import vKansaThaliSet from "@/assets/kansa_thali_set.mp4";
 import vIndigoBlockPrintSaree from "@/assets/indigo_block_print_saree.mp4";
 import vEmeraldStatementNecklace from "@/assets/emerald_statement_necklace.mp4";
+import vMangoAvakayaPickle from "@/assets/mango_avakaya_pickle.mp4";
+import vAgarbattiMasterRange from "@/assets/agarbatti_master_range.mp4";
+import vDevotionalAgarbattiRitual from "@/assets/devotional_agarbatti_ritual.mp4";
+import vGenerationalHeritageAgarbatti from "@/assets/generational_heritage_agarbatti.mp4";
 
 export const FILTERS = [
   "All",
@@ -47,6 +51,7 @@ export const FILTERS = [
   "Local Business & Storefront",
   "Tech & Gadgets",
   "Home & Living",
+  "Incense & Agarbatti",
   "Introduction",
 ] as const;
 
@@ -60,15 +65,50 @@ export type PortfolioItem = {
   media?: "video" | "image";
   category: Exclude<FilterCategory, "All">;
   story?: boolean;
+  isNew?: boolean;
 };
 
 export const WORK: PortfolioItem[] = [
+  {
+    src: vMangoAvakayaPickle,
+    title: "Hand-Pounded Mango Avakaya Pickle — Traditional Craft Story Ad",
+    tag: "Spoken Hook + Craving Proof",
+    metric: "Artisanal Food D2C · 9:16 Reels Ad",
+    category: "Food & Beverage",
+    story: true,
+    isNew: true,
+  },
+  {
+    src: vAgarbattiMasterRange,
+    title: "Traditional Agarbatti Collection — Master Range Showcase Ad",
+    tag: "Packaging & Range Reveal",
+    metric: "Incense & Pooja D2C · 9:16 Catalog Ad",
+    category: "Incense & Agarbatti",
+    isNew: true,
+  },
+  {
+    src: vDevotionalAgarbattiRitual,
+    title: "Devotional Aromatic Agarbatti — Temple Hymn & Pooja Film",
+    tag: "Devotional Hymn & Diya Hook",
+    metric: "Incense & Pooja D2C · 9:16 Brand Film",
+    category: "Incense & Agarbatti",
+    isNew: true,
+  },
+  {
+    src: vGenerationalHeritageAgarbatti,
+    title: "Artisanal Herbal Agarbatti — Generational Heritage Film",
+    tag: "Family Heritage & Craft Hook",
+    metric: "Heritage Incense D2C · 9:16 Brand Film",
+    category: "Incense & Agarbatti",
+    isNew: true,
+  },
   {
     src: vEmeraldStatementNecklace,
     title: "Anti-Tarnish Emerald Statement Necklace — Everyday Luxury Ad",
     tag: "Problem-Solution Hook",
     metric: "Jewellery D2C · 9:16 Reels Ad",
     category: "Jewellery & Luxury",
+    isNew: true,
   },
   {
     src: vBlockPrintCottonBedding,

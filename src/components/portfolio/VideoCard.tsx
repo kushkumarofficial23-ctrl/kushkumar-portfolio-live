@@ -4,12 +4,18 @@ type Props = {
   tag: string;
   metric: string;
   media?: "video" | "image";
+  isNew?: boolean;
 };
 
-export function VideoCard({ src, title, tag, metric, media = "video" }: Props) {
+export function VideoCard({ src, title, tag, metric, media = "video", isNew = false }: Props) {
   return (
     <article className="cinema-card group overflow-hidden transition-transform duration-500 hover:-translate-y-1">
       <div className="relative overflow-hidden">
+        {isNew && (
+          <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-primary px-2.5 py-0.5 font-mono text-[0.65rem] font-bold tracking-[0.14em] text-primary-foreground uppercase shadow-md ring-1 ring-background/30">
+            NEW
+          </span>
+        )}
         {media === "image" ? (
           <img
             src={src}
