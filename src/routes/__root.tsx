@@ -32,7 +32,7 @@ const PROFESSIONAL_SERVICE_LD = {
     addressCountry: "IN",
   },
   areaServed: "Worldwide",
-  telephone: "+91-70737-77605",
+  telephone: "+91-78510-63316",
   email: "kushkumarofficial06@gmail.com",
   priceRange: "₹2,999–₹29,999",
   hasOfferCatalog: {

@@ -181,10 +181,10 @@ const FAQS = [
 type Currency = "INR" | "USD";
 type PackageKey = "" | "validation" | "sprint" | "retainer" | "custom";
 
-const WHATSAPP = "https://wa.me/917073777605";
+const WHATSAPP = "https://wa.me/917851063316";
 const EMAIL = "kushkumarofficial06@gmail.com";
-const PHONE_DISPLAY = "+91 70737 77605";
-const PHONE_TEL = "tel:+917073777605";
+const PHONE_DISPLAY = "+91 78510 63316";
+const PHONE_TEL = "tel:+917851063316";
 
 const NAV_LINKS = [
   ["Selected Work", "#work"],
