@@ -1,35 +1,17 @@
-import vIceCream from "@/assets/0821.mp4";
-import vAcne from "@/assets/0821_1.mp4";
-import vLeaf from "@/assets/0821_2.mp4";
-import vIntro from "@/assets/0821_3.mp4";
-import vSoda from "@/assets/soda_ad.mp4";
-import vCafe from "@/assets/cafe_ad_2.mp4";
-import vDrink from "@/assets/smaple_ad.mp4";
-import vJewelry from "@/assets/jewelry_palace.mp4";
 import vPizza from "@/assets/chef_pizza.mp4";
 import vPolo from "@/assets/polo_shirt.mp4";
 import vCream from "@/assets/skincare_cream.mp4";
 import vAlley from "@/assets/alley_fashion.mp4";
 import vStorefront from "@/assets/storefront_aerial.mp4";
 import vWatch from "@/assets/luxury_watch.mp4";
-import iTshirt from "@/assets/premium_tshirt.png";
+import vJewelry from "@/assets/jewelry_palace.mp4";
 import iBelieve from "@/assets/believe_set.png";
 import iSkin from "@/assets/skin_closeup.jpg";
 import iJewellery from "@/assets/jewellery_bust.jpg";
-import imgSkincare from "@/assets/work-skincare.jpg";
-import imgFashion from "@/assets/work-fashion.jpg";
-import imgBeverage from "@/assets/work-beverage.jpg";
-import imgTech from "@/assets/work-tech.jpg";
-import imgBeauty2 from "@/assets/work-beauty2.jpg";
-import imgFood from "@/assets/work-food.jpg";
-import vTea from "@/assets/tea_testimonial.mp4";
 import vOats from "@/assets/oats_review.mp4";
-import vKurtaWalk from "@/assets/kurta_heritage_walk.mp4";
-import vChikankariHanger from "@/assets/chikankari_hanger.mp4";
 import vChikankariMacro from "@/assets/chikankari_macro.mp4";
 import vKurtaModel from "@/assets/kurta_model.mp4";
 import vWhey from "@/assets/whey_gold_gym.mp4";
-import vF1 from "@/assets/f1_hyperspeed_track.mp4";
 import iAttar from "@/assets/attar_bottles_abrar.png";
 import vBlockPrintCottonBedding from "@/assets/block_print_cotton_bedding.mp4";
 import vKutchAjrakhHandbag from "@/assets/kutch_ajrakh_handbag.mp4";
@@ -47,12 +29,10 @@ export const FILTERS = [
   "Fashion & Apparel",
   "Food & Beverage",
   "Jewellery & Luxury",
-  "Attar & Fragrance",
-  "Local Business & Storefront",
-  "Tech & Gadgets",
   "Home & Living",
   "Incense & Agarbatti",
-  "Introduction",
+  "Attar & Fragrance",
+  "Local Business & Storefront",
 ] as const;
 
 export type FilterCategory = (typeof FILTERS)[number];
@@ -140,27 +120,6 @@ export const WORK: PortfolioItem[] = [
     category: "Fashion & Apparel",
   },
   {
-    src: vAcne,
-    title: "Clinical Acne Routine — Customer Story Ad",
-    tag: "Problem-Solution Hook",
-    metric: "Skincare D2C · 9:16 Reels Ad",
-    category: "Skincare & Beauty",
-  },
-  {
-    src: vLeaf,
-    title: "Botanical Face Oil — Texture & Absorption Film",
-    tag: "Sensory Texture Hook",
-    metric: "Clean Beauty · 9:16 Brand Film",
-    category: "Skincare & Beauty",
-  },
-  {
-    src: vPolo,
-    title: "Piqué Cotton Polo — Fit & Collar Structure Film",
-    tag: "True-to-Sample Weave",
-    metric: "Menswear D2C · 9:16 Lookbook Ad",
-    category: "Fashion & Apparel",
-  },
-  {
     src: vJewelry,
     title: "Heritage Polki & Kundan Bridal Suite — Palace Film",
     tag: "Exact Stone & Meenakari",
@@ -168,11 +127,18 @@ export const WORK: PortfolioItem[] = [
     category: "Jewellery & Luxury",
   },
   {
-    src: vIceCream,
-    title: "Artisanal Salted Caramel Gelato — 3s Craving Hook",
-    tag: "ASMR Craving Hook",
-    metric: "Gourmet Dessert · 9:16 Reels Ad",
-    category: "Food & Beverage",
+    src: vChikankariMacro,
+    title: "Chikankari Threadwork Macro Proof",
+    tag: "Threadwork Detail",
+    metric: "Fashion & Apparel · 9:16 Film",
+    category: "Fashion & Apparel",
+  },
+  {
+    src: vKurtaModel,
+    title: "Festive Maroon Kurta Studio Film",
+    tag: "Festive Lookbook",
+    metric: "Fashion & Apparel · 9:16 Film",
+    category: "Fashion & Apparel",
   },
   {
     src: vPizza,
@@ -182,32 +148,11 @@ export const WORK: PortfolioItem[] = [
     category: "Food & Beverage",
   },
   {
-    src: vSoda,
-    title: "Craft Botanical Soda — Ice & Citrus Pour Ad",
-    tag: "Visual Pattern Interrupt",
-    metric: "Beverage D2C · 9:16 Reels Ad",
-    category: "Food & Beverage",
-  },
-  {
-    src: vCafe,
-    title: "Specialty Coffee Roastery — Morning Pour-Over Reel",
-    tag: "Morning Ritual",
-    metric: "Hospitality · 9:16 Reels Spot",
-    category: "Food & Beverage",
-  },
-  {
-    src: vDrink,
-    title: "Berry Collagen Wellness Drink — Creator Taste-Test Ad",
-    tag: "Spoken Hook + Product Proof",
-    metric: "Wellness D2C · 9:16 Conversion Ad",
-    category: "Food & Beverage",
-  },
-  {
-    src: vIntro,
-    title: "D2C Founder Story — Direct-to-Camera Brand Manifesto",
-    tag: "Founder Story",
-    metric: "Brand Launch · 9:16 Story Spot",
-    category: "Introduction",
+    src: vPolo,
+    title: "Piqué Cotton Polo — Fit & Collar Structure Film",
+    tag: "True-to-Sample Weave",
+    metric: "Menswear D2C · 9:16 Lookbook Ad",
+    category: "Fashion & Apparel",
   },
   {
     src: vCream,
@@ -218,7 +163,7 @@ export const WORK: PortfolioItem[] = [
   },
   {
     src: vAlley,
-    title: "Heavyweight 240 GSM Streetwear Tee — Urban Motion Ad",
+    title: "Heavyweight Streetwear Hoodie — Urban Motion Ad",
     tag: "Natural Fabric Drape",
     metric: "Apparel Drop · 9:16 Reels Ad",
     category: "Fashion & Apparel",
@@ -238,6 +183,21 @@ export const WORK: PortfolioItem[] = [
     category: "Jewellery & Luxury",
   },
   {
+    src: vOats,
+    title: "High-Protein Breakfast Oats — Kitchen Prep Ad",
+    tag: "Morning Routine",
+    metric: "Food & Wellness · 9:16 Spot",
+    category: "Food & Beverage",
+    story: true,
+  },
+  {
+    src: vWhey,
+    title: "Gold Whey Isolate — Gym Smoke Reveal",
+    tag: "Training-Day Story",
+    metric: "Food & Beverage · 9:16 Film",
+    category: "Food & Beverage",
+  },
+  {
     src: iSkin,
     title: "Hydra-Glow Serum — Natural Skin Finish Keyframe",
     tag: "Natural Skin Finish",
@@ -254,124 +214,12 @@ export const WORK: PortfolioItem[] = [
     category: "Jewellery & Luxury",
   },
   {
-    src: iTshirt,
-    title: "Supima Cotton Essentials — Ribbed Collar & GSM Still",
-    tag: "Stitch-Level Detail",
-    metric: "Apparel Keyframe",
-    media: "image",
-    category: "Fashion & Apparel",
-  },
-  {
     src: iBelieve,
-    title: "Believe Co-Ord Loungewear — Multi-Angle Lookbook",
+    title: "Believe Co-Ord Loungewear — Editorial Still",
     tag: "Print & Fit Detail",
     metric: "Fashion Lookbook Still",
     media: "image",
     category: "Fashion & Apparel",
-  },
-  {
-    src: imgSkincare,
-    title: "Botanical Apothecary Dropper — Amber Glass Still",
-    tag: "Amber Glass Detail",
-    metric: "Skincare Campaign Still",
-    media: "image",
-    category: "Skincare & Beauty",
-  },
-  {
-    src: imgBeauty2,
-    title: "Saffron & Kumkumadi Elixir — Golden Hour Campaign Still",
-    tag: "Warm Daylight Portrait",
-    metric: "Ayurvedic Beauty Still",
-    media: "image",
-    category: "Skincare & Beauty",
-  },
-  {
-    src: imgFashion,
-    title: "Contemporary Menswear — Outdoor Editorial Still",
-    tag: "Outdoor Editorial",
-    metric: "Apparel Campaign Still",
-    media: "image",
-    category: "Fashion & Apparel",
-  },
-  {
-    src: imgBeverage,
-    title: "Sparkling Fruit Tonic — High-Speed Condensation Still",
-    tag: "Label & Condensation",
-    metric: "Beverage Hero Still",
-    media: "image",
-    category: "Food & Beverage",
-  },
-  {
-    src: imgFood,
-    title: "Gourmet Dessert Plating — Texture & Glaze Hero Still",
-    tag: "Dessert Plating",
-    metric: "Food & Beverage Campaign Still",
-    media: "image",
-    category: "Food & Beverage",
-  },
-  {
-    src: imgTech,
-    title: "Matte-Black Audio Hardware — Industrial Design Still",
-    tag: "Industrial Design Detail",
-    metric: "Consumer Tech Still",
-    media: "image",
-    category: "Tech & Gadgets",
-  },
-  {
-    src: vTea,
-    title: "Heritage Assam Tea — Morning Cup & Aroma Story Ad",
-    tag: "Household Story Hook",
-    metric: "FMCG & Beverage · 9:16 Reels Ad",
-    category: "Food & Beverage",
-  },
-  {
-    src: vOats,
-    title: "High-Protein Breakfast Oats — Kitchen Prep Ad",
-    tag: "Morning Routine",
-    metric: "Food & Wellness · 9:16 Spot",
-    category: "Food & Beverage",
-  },
-  {
-    src: vKurtaWalk,
-    title: "Heritage Festive Kurta Walk",
-    tag: "Festive Motion",
-    metric: "Fashion & Apparel · 9:16 Film",
-    category: "Fashion & Apparel",
-  },
-  {
-    src: vChikankariHanger,
-    title: "Lucknowi Chikankari Drape Reveal",
-    tag: "Embroidery & Drape",
-    metric: "Fashion & Apparel · 9:16 Film",
-    category: "Fashion & Apparel",
-  },
-  {
-    src: vChikankariMacro,
-    title: "Chikankari Threadwork Macro Proof",
-    tag: "Threadwork Detail",
-    metric: "Fashion & Apparel · 9:16 Film",
-    category: "Fashion & Apparel",
-  },
-  {
-    src: vKurtaModel,
-    title: "Festive Maroon Kurta Studio Film",
-    tag: "Festive Lookbook",
-    metric: "Fashion & Apparel · 9:16 Film",
-    category: "Fashion & Apparel",
-  },
-  {
-    src: vWhey,
-    title: "Gold Whey Isolate — Gym Smoke Reveal",
-    tag: "Training-Day Story",
-    metric: "Food & Beverage · 9:16 Film",
-    category: "Food & Beverage",
-  },
-  {
-    src: vF1,
-    title: "Night Circuit Motorsport Commercial",
-    tag: "Night Circuit",
-    metric: "Local Business & Storefront · 9:16 Film",
-    category: "Local Business & Storefront",
   },
   {
     src: iAttar,
@@ -383,9 +231,4 @@ export const WORK: PortfolioItem[] = [
   },
 ];
 
-export const CREATOR_STORIES = WORK.filter(
-  ({ category, title, story }) =>
-    story === true ||
-    category === "Introduction" ||
-    /story ad|taste-test ad|morning cup|kitchen prep/i.test(title),
-);
+export const CREATOR_STORIES = WORK.filter(({ story }) => story === true);
