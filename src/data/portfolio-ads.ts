@@ -215,7 +215,7 @@ export const WORK: PortfolioItem[] = [
   },
   {
     src: iBelieve,
-    title: "Believe Co-Ord Loungewear — Editorial Still",
+    title: "Tailored Co-Ord Loungewear — Editorial Still",
     tag: "Print & Fit Detail",
     metric: "Fashion Lookbook Still",
     media: "image",
@@ -223,7 +223,7 @@ export const WORK: PortfolioItem[] = [
   },
   {
     src: iAttar,
-    title: "Al Abrar Artisanal Attar Duo — Cut-Glass & Gold Cap Campaign",
+    title: "Artisanal Oud & Attar Duo — Cut-Glass & Gold Cap Campaign",
     tag: "Bottle & Label Detail",
     metric: "Luxury Fragrance Still",
     media: "image",

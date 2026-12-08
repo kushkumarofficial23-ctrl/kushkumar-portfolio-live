@@ -20,7 +20,7 @@ const PROFESSIONAL_SERVICE_LD = {
   name: "Kush Kumar — Performance Creative Studio",
   url: "https://kushkumar.online/",
   description:
-    "Turn 2–3 existing product photos into 3 high-converting 9:16 commercial video ads in 48 hours. A Jaipur performance creative studio for founder-led D2C brands.",
+    "Turn 2 to 3 existing product photos into 3 high-converting 9:16 commercial video ads in 24 hours, at lower cost than regular shoots. A Jaipur performance creative studio for founder-led D2C brands.",
   founder: {
     "@type": "Person",
     name: "Kush Kumar",
@@ -41,11 +41,11 @@ const PROFESSIONAL_SERVICE_LD = {
     itemListElement: [
       {
         "@type": "Offer",
-        name: "48-Hour 3-Ad Validation Batch",
+        name: "24-Hour 3-Ad Validation",
         price: "2999",
         priceCurrency: "INR",
         description:
-          "3 custom 9:16 vertical commercial video ads with 3 distinct opening hooks, delivered within 48 hours from 2–3 existing product photos.",
+          "3 custom 9:16 vertical commercial video ads with 3 distinct opening hooks, delivered within 24 hours from 2 to 3 existing product photos at a lower cost than regular studio shoots.",
       },
       {
         "@type": "Offer",
@@ -53,7 +53,7 @@ const PROFESSIONAL_SERVICE_LD = {
         price: "14999",
         priceCurrency: "INR",
         description:
-          "2 complete hero video concepts with 4 modular hook variations and a 4-plate product still set, delivered within 48–72 hours.",
+          "2 complete hero video concepts with 4 modular hook variations and a 4-plate product still set, delivered within 24 to 36 hours at a fraction of physical shoot costs.",
       },
       {
         "@type": "Offer",
@@ -61,7 +61,7 @@ const PROFESSIONAL_SERVICE_LD = {
         price: "29999",
         priceCurrency: "INR",
         description:
-          "15 custom 9:16 commercial video ads each month with weekly opening-hook refreshes and priority 48-hour turnaround.",
+          "15 custom 9:16 commercial video ads each month with weekly opening-hook refreshes and priority 24-hour turnaround.",
       },
     ],
   },
@@ -90,10 +90,10 @@ const FAQ_PAGE_LD = {
     },
     {
       "@type": "Question",
-      name: "How does the ₹2,999 48-hour batch work?",
+      name: "How does the ₹2,999 24-hour ad delivery work?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Share photos of one hero product. We shape three opening angles, produce three vertical video ads, and deliver the first pass within 48 hours.",
+        text: "Share photos of one hero product. We shape three opening angles, produce three vertical video ads, and deliver the first pass within 24 hours for less than a regular shoot.",
       },
     },
     {
@@ -109,7 +109,7 @@ const FAQ_PAGE_LD = {
       name: "Are revisions included?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The validation batch includes a focused revision pass for pacing, captions, voice direction, or the opening framing.",
+        text: "The 24-hour 3-ad delivery includes a focused revision pass for pacing, captions, voice direction, or the opening framing.",
       },
     },
   ],
@@ -121,23 +121,23 @@ function serializeJsonLd(data: Record<string, unknown>) {
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <main
+      id="main-content"
+      className="flex min-h-dvh items-center justify-center bg-paper px-6 text-ink"
+    >
+      <div className="studio-well max-w-md p-10 text-center">
+        <h1 className="mx-auto font-display text-display text-ink">404</h1>
+        <h2 className="mt-4 font-display text-title text-ink">page not found</h2>
+        <p className="mt-3 text-sm text-[var(--color-muted)]">
+          The page you’re looking for doesn’t exist or has been moved.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
+        <div className="mt-6 flex justify-center">
+          <Link to="/" className="btn btn--primary">
             Go home
           </Link>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -146,33 +146,32 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+    <main
+      id="main-content"
+      className="flex min-h-dvh items-center justify-center bg-paper px-6 text-ink"
+    >
+      <div className="studio-well max-w-md p-10 text-center">
+        <h1 className="mx-auto font-display text-display-s text-ink">this page didn’t load</h1>
+        <p className="mt-3 text-sm text-[var(--color-muted)]">
+          Something went wrong on our end. Try refreshing or return home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="btn btn--primary"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
+          <a href="/" className="btn btn--secondary">
             Go home
           </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -187,7 +186,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Turn your existing studio photos into 3 high-converting 9:16 video ads in 48 hours. 100% real product lock, zero inventory shipping, from ₹2,999.",
+          "Turn your existing studio photos into 3 high-converting 9:16 video ads in 24 hours for less than regular shoots. 100% real product lock, zero inventory shipping, from ₹2,999.",
       },
       { name: "robots", content: "index, follow" },
       { name: "author", content: "Kush Kumar" },
@@ -203,7 +202,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "3 scroll-stopping 9:16 commercial video ads from your existing studio photos — delivered in 48 hours with 100% real product fidelity.",
+          "3 scroll-stopping 9:16 commercial video ads from your existing studio photos, delivered in 24 hours at lower cost than regular shoots with 100% real product fidelity.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -215,7 +214,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap",
       },
       {
         rel: "stylesheet",
@@ -236,11 +235,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="overflow-x-clip">
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="overflow-x-clip">
+        <a className="skip" href="#main-content">
+          Skip to content
+        </a>
         {children}
         <Scripts />
       </body>
@@ -255,8 +257,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        theme="dark"
+        toastOptions={{
+          classNames: {
+            toast: "bg-card text-foreground border-border shadow-card",
+            description: "text-muted-foreground",
+            actionButton: "bg-primary text-primary-foreground",
+            cancelButton: "bg-secondary text-secondary-foreground",
+          },
+        }}
+      />
     </QueryClientProvider>
   );
 }
-

@@ -33,3 +33,7 @@ ad-inbox/*
 *.njsproj
 *.sln
 *.sw?
+
+# Hallmark local audit artifacts
+.hallmark/
+
