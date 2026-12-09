@@ -1,8 +1,8 @@
 /* Hallmark · shape: Split Studio · genre: atmospheric · theme: Lumen (deal 1/3, seed dark-code-crafted-studio-portfolio-1165·7bd12c59·2026-12-07·r0) · mode: redesign · depth: full · redesign: full · job: hire · draw: 136e00
- * hero: Stage · nav: floating pill · footer: statement · imagery: product reels & campaign stills · signature: 3D studio production stage with 24-hour commercial ad delivery · lumen: night
+ * hero: Stage · nav: floating pill · footer: statement · imagery: 9:16 video ads & Product & Campaign Photography showcase · signature: centered 3D studio stage + Video & Image Pricing with 24-hour delivery · lumen: night
  * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: R, 3D stage and sheen risk SaaS glare; removed glows and bound sheen strictly to GPU transform and opacity in brass-ink */
-/* Hallmark · waive 38iii · rose verb underline once in hero h1 · Lumen hero signature marks the commercial video production verb in rose */
+/* Hallmark · waive 38iii · rose verb underline once in hero h1 · Lumen hero signature marks the commercial creative production verb in rose */
 /* Hallmark · waive 47c · 48px hairline blueprint grid inside studio stage well · architectural coordinate ground behind the 24-hour studio stage */
 /* Hallmark · dropped onMouseLeave={() => { mx.set(0); my.set(0); }}, onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect() · legacy Tilt pointer handlers in motion.tsx were replaced by StudioStage3D and DepthFrame3D pointer handlers */
 
@@ -114,9 +114,60 @@
   transform-style: preserve-3d;
 }
 
+.scroll-anchor {
+  scroll-margin-top: var(--space-3xl);
+}
+
+.studio-stack-tight {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+}
+
+.studio-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  background: var(--color-scrim);
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.studio-lightbox-dialog {
+  position: relative;
+  width: min(100%, 58rem);
+  max-height: calc(100dvh - 2 * var(--space-md));
+  overflow-y: auto;
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.studio-faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+[aria-expanded="true"] .studio-faq-icon,
+details[open] .studio-faq-icon {
+  transform: rotate(45deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .verb::after {
     animation: none !important;
     transform: scaleX(1) !important;
+  }
+
+  .studio-lightbox-backdrop,
+  .studio-faq-icon {
+    transition: none !important;
   }
 }

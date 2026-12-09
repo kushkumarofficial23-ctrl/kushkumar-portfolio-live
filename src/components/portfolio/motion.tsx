@@ -21,27 +21,25 @@ import { cn } from "@/lib/utils";
 
 const SPRING_CONFIG = { stiffness: 170, damping: 24, mass: 0.8 } as const;
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
-const FALLBACK_STAGE_POSTER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3C/svg%3E";
 
 const STAGE_BEATS = [
   {
     id: "hook",
-    time: "00:00-03.5",
+    time: "00:00 to 03.5",
     label: "Hook",
     seekSeconds: 0,
     cue: "First-frame visual hook built directly from product stills.",
   },
   {
     id: "detail-lock",
-    time: "03.5-24.0",
+    time: "03.5 to 24.0",
     label: "Product detail lock",
     seekSeconds: 3.5,
     cue: "Fabric weave, stone setting, and label typography hold true in motion.",
   },
   {
     id: "offer-close",
-    time: "24.0-30.0",
+    time: "24.0 to 30.0",
     label: "Offer close",
     seekSeconds: 24,
     cue: "Spoken CTA and offer frame paced for Meta Reels and Shorts.",
@@ -106,6 +104,7 @@ function SheenLayer({
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]"
+      style={{ transform: "translateZ(2px)" }}
     >
       <motion.div
         className="absolute -inset-12 transition-opacity duration-200"
@@ -160,7 +159,7 @@ export function Reveal({
   );
 }
 
-/** Three-plane 3D studio stage featuring reference plates, 9:16 commercial film, and timecode rail. */
+/** Centered three-plane 3D studio stage featuring reference stills, 9:16 film, and timecode rail. */
 export function StudioStage3D({
   videoSrc,
   posterSrc,
@@ -248,12 +247,12 @@ export function StudioStage3D({
 
   const currentBeat = STAGE_BEATS[activeBeatIndex] ?? STAGE_BEATS[0];
   const visiblePlates = plates.slice(0, 3);
-  const resolvedPoster = posterSrc || FALLBACK_STAGE_POSTER;
+  const resolvedSrc = posterSrc ? videoSrc : `${videoSrc}#t=0.1`;
 
   return (
     <div className="relative mx-auto w-full max-w-[490px]" style={{ perspective: "1200px" }}>
       <motion.div
-        className="stage-blueprint-grid relative p-4 sm:p-5"
+        className="stage-blueprint-grid relative p-3.5 sm:p-4"
         style={{
           rotateX: interactive ? rotateX : 0,
           rotateY: interactive ? rotateY : 0,
@@ -274,18 +273,18 @@ export function StudioStage3D({
         {interactive && <SheenLayer sx={sx} sy={sy} active={hovered} />}
 
         <div
-          className="relative flex flex-col gap-3 sm:flex-row sm:items-stretch"
+          className="relative flex flex-col items-center gap-3"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {/* Back plane (-24px): reference stills entering the pipeline */}
+          {/* Reference plane (+6px): centered 3-column source photo strip */}
           <div
-            className="grid grid-cols-3 gap-2 sm:w-[94px] sm:shrink-0 sm:grid-cols-1 sm:gap-2.5"
+            className="mx-auto grid w-full max-w-[336px] grid-cols-3 gap-2"
             style={{
-              transform: interactive ? "translateZ(-24px)" : "none",
+              transform: interactive ? "translateZ(6px)" : "none",
             }}
           >
             {visiblePlates.map((plate) => (
-              <div key={`${plate.label}-${plate.src}`} className="min-w-0">
+              <div key={`${plate.label}-${plate.src}`} className="min-w-0 text-center">
                 <div
                   className="overflow-hidden border"
                   style={{
@@ -299,7 +298,7 @@ export function StudioStage3D({
                     alt={plate.alt}
                     loading="eager"
                     decoding="async"
-                    className="block aspect-[4/3] w-full object-cover sm:aspect-square"
+                    className="block aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <p
@@ -312,15 +311,15 @@ export function StudioStage3D({
             ))}
           </div>
 
-          {/* Center plane (0px): full-color vertical 9:16 commercial film + controls */}
+          {/* Center plane (+18px): horizontally centered 9:16 vertical video player + controls */}
           <div
-            className="flex min-w-0 flex-1 flex-col items-center justify-between gap-2.5"
+            className="mx-auto flex w-full max-w-[260px] flex-col items-center gap-2.5"
             style={{
-              transform: interactive ? "translateZ(0px)" : "none",
+              transform: interactive ? "translateZ(18px)" : "none",
             }}
           >
             <div
-              className="w-full max-w-[238px] overflow-hidden border"
+              className="mx-auto w-full max-w-[206px] overflow-hidden border"
               style={{
                 borderColor: "var(--color-rule-2)",
                 backgroundColor: "var(--color-paper)",
@@ -329,8 +328,8 @@ export function StudioStage3D({
             >
               <video
                 ref={videoRef}
-                src={videoSrc}
-                poster={resolvedPoster}
+                src={resolvedSrc}
+                poster={posterSrc}
                 autoPlay={!prefersReducedMotion}
                 muted={isMuted}
                 loop
@@ -339,11 +338,11 @@ export function StudioStage3D({
                 onPlay={() => setIsPaused(false)}
                 onPause={() => setIsPaused(true)}
                 aria-label={title}
-                className="block aspect-[9/16] max-h-[372px] w-full object-cover"
+                className="block aspect-[9/16] w-full object-cover"
               />
             </div>
 
-            <div className="flex w-full max-w-[238px] items-center justify-between gap-2">
+            <div className="flex w-full max-w-[260px] items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={handleTogglePlay}
@@ -389,11 +388,11 @@ export function StudioStage3D({
           </div>
         </div>
 
-        {/* Front plane (+24px): 3-beat interactive timecode telemetry rail */}
+        {/* Front plane (+30px): 3-beat interactive timecode telemetry rail */}
         <div
           className="relative mt-3 border p-2.5"
           style={{
-            transform: interactive ? "translateZ(24px)" : "none",
+            transform: interactive ? "translateZ(30px)" : "none",
             backgroundColor: "var(--color-paper)",
             borderColor: "var(--color-rule)",
             borderRadius: "8px",
@@ -522,7 +521,12 @@ export function DepthFrame3D({
         onMouseLeave={handleMouseLeave}
       >
         {interactive && <SheenLayer sx={sx} sy={sy} active={hovered} />}
-        <div className="relative h-full">{children}</div>
+        <div
+          className="relative h-full"
+          style={{ transform: interactive ? "translateZ(4px)" : "none" }}
+        >
+          {children}
+        </div>
       </motion.div>
     </div>
   );
@@ -540,7 +544,7 @@ export function OutcomeSwitcher3D({ stages }: { stages: OutcomeStage[] }): JSX.E
 
   return (
     <div
-      className="stage-blueprint-grid grid gap-6 border p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch"
+      className="stage-blueprint-grid grid gap-6 border p-4 sm:p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start"
       style={{
         backgroundColor: "var(--color-paper)",
         borderColor: "var(--color-rule)",
@@ -551,7 +555,7 @@ export function OutcomeSwitcher3D({ stages }: { stages: OutcomeStage[] }): JSX.E
         role="tablist"
         aria-label="Production stages and brand outcomes"
         aria-orientation="vertical"
-        className="flex flex-col justify-between gap-2.5"
+        className="flex flex-col justify-start gap-3"
       >
         {stages.map((stage, index) => {
           const active = index === activeIndex;

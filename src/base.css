@@ -53,22 +53,22 @@ h3 {
   font-weight: var(--display-weight, 400);
   font-synthesis: none;
   letter-spacing: var(--tracking-display);
-  line-height: 1.02;
+  line-height: 1.04;
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
 
 h1 {
-  max-width: 20ch;
+  max-width: 22ch;
   font-size: var(--text-display);
-  line-height: 0.96;
+  line-height: 1.01;
 }
 
 h2 {
   max-width: 30ch;
   font-size: var(--text-display-s);
-  line-height: 0.98;
+  line-height: 1.04;
 }
 
 h3 {
@@ -156,13 +156,17 @@ textarea {
   resize: vertical;
 }
 
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):hover:not(:disabled),
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):hover:not(
+    :disabled
+  ),
 select:hover:not(:disabled),
 textarea:hover:not(:disabled) {
   background: var(--color-paper-2);
 }
 
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):focus-visible,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(
+    [type="hidden"]
+  ):focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--color-focus);

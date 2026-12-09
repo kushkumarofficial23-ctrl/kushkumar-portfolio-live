@@ -17,10 +17,10 @@ const PROFESSIONAL_SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": "https://kushkumar.online/#studio",
-  name: "Kush Kumar — Performance Creative Studio",
+  name: "Kush Kumar | Performance Creative Studio",
   url: "https://kushkumar.online/",
   description:
-    "Turn 2 to 3 existing product photos into 3 high-converting 9:16 commercial video ads in 24 hours, at lower cost than regular shoots. A Jaipur performance creative studio for founder-led D2C brands.",
+    "Turn existing product photos into high-converting 9:16 commercial video ads and studio product & campaign images within 24 hours, at lower cost than regular shoots. A Jaipur performance creative studio for founder-led D2C brands.",
   founder: {
     "@type": "Person",
     name: "Kush Kumar",
@@ -34,34 +34,86 @@ const PROFESSIONAL_SERVICE_LD = {
   areaServed: "Worldwide",
   telephone: "+91-78510-63316",
   email: "kushkumarofficial06@gmail.com",
-  priceRange: "₹2,999–₹29,999",
+  priceRange: "₹99–₹29,999 / $5–$799",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Performance Creative Packages",
+    name: "Video Ads & Product Photography Packages",
     itemListElement: [
       {
         "@type": "Offer",
-        name: "24-Hour 3-Ad Validation",
+        name: "24-Hour 3-Ad Video Validation Batch",
         price: "2999",
         priceCurrency: "INR",
+        priceSpecification: [
+          { "@type": "UnitPriceSpecification", price: "2999", priceCurrency: "INR" },
+          { "@type": "UnitPriceSpecification", price: "149", priceCurrency: "USD" },
+        ],
         description:
-          "3 custom 9:16 vertical commercial video ads with 3 distinct opening hooks, delivered within 24 hours from 2 to 3 existing product photos at a lower cost than regular studio shoots.",
+          "3 custom 9:16 vertical commercial video ads with 3 distinct opening hooks, delivered within 24 hours from 2 to 3 existing product photos (₹2,999 India / $149 International).",
       },
       {
         "@type": "Offer",
         name: "Starter Creative Testing Sprint",
         price: "14999",
         priceCurrency: "INR",
+        priceSpecification: [
+          { "@type": "UnitPriceSpecification", price: "14999", priceCurrency: "INR" },
+          { "@type": "UnitPriceSpecification", price: "349", priceCurrency: "USD" },
+        ],
         description:
-          "2 complete hero video concepts with 4 modular hook variations and a 4-plate product still set, delivered within 24 to 36 hours at a fraction of physical shoot costs.",
+          "2 complete hero video concepts with 4 modular hook variations and a 4-plate product still set, delivered within 24 to 36 hours (₹14,999 India / $349 International).",
       },
       {
         "@type": "Offer",
         name: "Monthly Performance Creative Retainer",
         price: "29999",
         priceCurrency: "INR",
+        priceSpecification: [
+          { "@type": "UnitPriceSpecification", price: "29999", priceCurrency: "INR" },
+          { "@type": "UnitPriceSpecification", price: "799", priceCurrency: "USD" },
+        ],
         description:
-          "15 custom 9:16 commercial video ads each month with weekly opening-hook refreshes and priority 24-hour turnaround.",
+          "15 custom 9:16 commercial video ads each month with weekly opening-hook refreshes and priority 24-hour turnaround (₹29,999/mo India / $799/mo International).",
+      },
+      {
+        "@type": "Offer",
+        name: "Single / Per-Image Studio Shoot",
+        price: "99",
+        priceCurrency: "INR",
+        priceSpecification: [
+          {
+            "@type": "UnitPriceSpecification",
+            price: "99",
+            priceCurrency: "INR",
+            unitText: "image",
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            price: "5",
+            priceCurrency: "USD",
+            unitText: "image",
+          },
+        ],
+        description:
+          "Studio product or campaign still built from your existing product photo with locked packaging, fabric, and stone fidelity at ₹99 / $5 per image within 24 hours.",
+      },
+      {
+        "@type": "Offer",
+        name: "10-15 Image Campaign Pack",
+        price: "799",
+        priceCurrency: "INR",
+        priceSpecification: [
+          { "@type": "UnitPriceSpecification", price: "799", priceCurrency: "INR" },
+          { "@type": "UnitPriceSpecification", price: "45", priceCurrency: "USD" },
+        ],
+        description:
+          "Cohesive 10 to 15 studio product and lifestyle campaign photographs delivered within 24 hours (₹799–₹1,199 India / $45–$65 International).",
+      },
+      {
+        "@type": "Offer",
+        name: "Video + Image Custom Combo",
+        description:
+          "Custom multi-SKU package combining 9:16 commercial video ads and studio product/campaign images delivered within 24 hours.",
       },
     ],
   },
@@ -77,7 +129,7 @@ const FAQ_PAGE_LD = {
       name: "Do I need to courier product samples?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. Clear website or phone photos of your product are enough to get started.",
+        text: "No. Clear website or phone photos of your product are enough to produce both 9:16 video ads and studio campaign photography.",
       },
     },
     {
@@ -85,15 +137,15 @@ const FAQ_PAGE_LD = {
       name: "Will my packaging, logo, fabric border, or stone setting change?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Your references guide the work. We keep the exact product details in focus and review them before delivery.",
+        text: "Your references guide the work. We keep the exact product details in focus across every video frame and campaign image, and review them before delivery.",
       },
     },
     {
       "@type": "Question",
-      name: "How does the ₹2,999 24-hour ad delivery work?",
+      name: "How does the 24-hour video and image ad delivery work?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Share photos of one hero product. We shape three opening angles, produce three vertical video ads, and deliver the first pass within 24 hours for less than a regular shoot.",
+        text: "Share photos of one hero product. 3-ad 9:16 video validation starts at ₹2,999 ($149), single product images are ₹99 ($5) per image, and 10 to 15 image campaign packs are ₹799–₹1,199 ($45–$65), with first delivery within 24 hours.",
       },
     },
     {
@@ -109,7 +161,7 @@ const FAQ_PAGE_LD = {
       name: "Are revisions included?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The 24-hour 3-ad delivery includes a focused revision pass for pacing, captions, voice direction, or the opening framing.",
+        text: "Every 24-hour video and campaign image order includes a focused revision pass for pacing, captions, voice direction, framing, or styling.",
       },
     },
   ],
@@ -127,7 +179,7 @@ function NotFoundComponent() {
     >
       <div className="studio-well max-w-md p-10 text-center">
         <h1 className="mx-auto font-display text-display text-ink">404</h1>
-        <h2 className="mt-4 font-display text-title text-ink">page not found</h2>
+        <h2 className="mt-4 font-display text-title text-ink">Page Not Found</h2>
         <p className="mt-3 text-sm text-[var(--color-muted)]">
           The page you’re looking for doesn’t exist or has been moved.
         </p>
@@ -151,7 +203,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
       className="flex min-h-dvh items-center justify-center bg-paper px-6 text-ink"
     >
       <div className="studio-well max-w-md p-10 text-center">
-        <h1 className="mx-auto font-display text-display-s text-ink">this page didn’t load</h1>
+        <h1 className="mx-auto font-display text-display-s text-ink">This Page Didn’t Load</h1>
         <p className="mt-3 text-sm text-[var(--color-muted)]">
           Something went wrong on our end. Try refreshing or return home.
         </p>
@@ -181,28 +233,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Kush Kumar — Performance Creative Studio",
+        title: "Kush Kumar | Performance Creative Studio",
       },
       {
         name: "description",
         content:
-          "Turn your existing studio photos into 3 high-converting 9:16 video ads in 24 hours for less than regular shoots. 100% real product lock, zero inventory shipping, from ₹2,999.",
+          "Turn existing product photos into 9:16 commercial video ads and studio product & campaign images within 24 hours. Video batches from ₹2,999 ($149) and product images from ₹99 ($5/image).",
       },
       { name: "robots", content: "index, follow" },
       { name: "author", content: "Kush Kumar" },
       {
         property: "og:site_name",
-        content: "Kush Kumar — Performance Creative Studio",
+        content: "Kush Kumar | Performance Creative Studio",
       },
       { property: "og:url", content: "https://kushkumar.online/" },
       {
         property: "og:title",
-        content: "Kush Kumar — Performance Creative Studio",
+        content: "Kush Kumar | Performance Creative Studio",
       },
       {
         property: "og:description",
         content:
-          "3 scroll-stopping 9:16 commercial video ads from your existing studio photos, delivered in 24 hours at lower cost than regular shoots with 100% real product fidelity.",
+          "9:16 commercial video ads and studio product & campaign photography from your existing photos, delivered within 24 hours at lower cost than regular shoots with real product fidelity.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
