@@ -105,8 +105,7 @@ const OUTCOME_STAGES: OutcomeStage[] = [
     title: "Three video openings plus campaign photography",
     summary:
       "Each cut pairs a distinct opening angle with close product proof and captions, alongside high-res catalog and editorial stills.",
-    proof:
-      "19 vertical 9:16 commercials, 1 featured hero stage film, and a scalable product photography gallery.",
+    proof: `${VIDEO_WORK.length} vertical 9:16 commercials, 1 featured hero stage film, and a scalable product photography gallery.`,
     outcome:
       "Launch Meta Reels, YouTube Shorts, and catalog feeds together instead of waiting on one single shoot edit.",
     imageSrc: sareeHeritage,

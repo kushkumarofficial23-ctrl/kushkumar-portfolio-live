@@ -1,6 +1,7 @@
 import vAgarbattiMasterRange from "@/assets/agarbatti_master_range.mp4";
 import vAlley from "@/assets/alley_fashion.mp4";
 import iBelieve from "@/assets/believe_set.png";
+import vAssamTeaInfusion from "@/assets/assam_tea_infusion.mp4";
 import vBlockPrintCottonBedding from "@/assets/block_print_cotton_bedding.mp4";
 import vPizza from "@/assets/chef_pizza.mp4";
 import vChikankariMacro from "@/assets/chikankari_macro.mp4";
@@ -19,6 +20,7 @@ import vOats from "@/assets/oats_review.mp4";
 import vPolo from "@/assets/polo_shirt.mp4";
 import pAgarbattiMasterRange from "@/assets/posters/agarbatti_master_range.jpg";
 import pAlley from "@/assets/posters/alley_fashion.jpg";
+import pAssamTeaInfusion from "@/assets/posters/assam_tea_infusion.jpg";
 import pBlockPrintCottonBedding from "@/assets/posters/block_print_cotton_bedding.jpg";
 import pPizza from "@/assets/posters/chef_pizza.jpg";
 import pChikankariMacro from "@/assets/posters/chikankari_macro.jpg";
@@ -77,6 +79,15 @@ export const HERO_SHOWCASE: PortfolioItem = {
 };
 
 export const WORK: PortfolioItem[] = [
+  {
+    src: vAssamTeaInfusion,
+    poster: pAssamTeaInfusion,
+    title: "Single-Origin Assam Black Tea Morning Infusion & Pour Film",
+    tag: "Macro Steep + Pouch Reveal",
+    metric: "Specialty Tea D2C · 9:16 Product Film",
+    category: "Food & Beverage",
+    isNew: true,
+  },
   {
     src: vMangoAvakayaPickle,
     poster: pMangoAvakayaPickle,
